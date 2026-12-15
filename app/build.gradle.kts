@@ -1,3 +1,33 @@
+import java.util.Properties
+
+// Personal fork (DTIZZ): release signing comes from KEEPASSDX_* environment
+// variables or an untracked keystore.properties file. Never commit either.
+val keystorePropsFile = rootProject.file("keystore.properties")
+val keystoreProps = Properties().apply {
+    if (keystorePropsFile.exists()) keystorePropsFile.inputStream().use { load(it) }
+}
+
+fun signingValue(env: String, prop: String): String? =
+    System.getenv(env)?.takeIf { it.isNotBlank() }
+        ?: keystoreProps.getProperty(prop)?.takeIf { it.isNotBlank() }
+
+val releaseStoreFile = file(
+    signingValue("KEEPASSDX_STORE_FILE", "storeFile")
+        ?: "P:/code/keystore/KEEPASSDX-RELEASE.jks"
+)
+val releaseStorePassword = signingValue("KEEPASSDX_STORE_PASSWORD", "storePassword")
+val releaseKeyAlias = signingValue("KEEPASSDX_KEY_ALIAS", "keyAlias") ?: "keepassdx"
+val releaseKeyPassword = signingValue("KEEPASSDX_KEY_PASSWORD", "keyPassword")
+val canSignRelease = releaseStoreFile.isFile &&
+    releaseStorePassword != null && releaseKeyPassword != null
+
+if (!canSignRelease) {
+    logger.warn(
+        "KeePassDX: release keystore not found or credentials missing - " +
+            "release build will be left unsigned."
+    )
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -36,9 +66,25 @@ android {
         manifestPlaceholders["credentialManagerPackage"] = credManagerPackage
     }
 
+    signingConfigs {
+        if (canSignRelease) {
+            create("release") {
+                storeFile = releaseStoreFile
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+                enableV2Signing = true
+                enableV3Signing = true
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (canSignRelease) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
@@ -55,7 +101,8 @@ android {
     productFlavors {
         create("libre") {
             dimension = "version"
-            applicationIdSuffix = ".libre"
+            // Personal fork: own package name so it can sit next to the official app
+            applicationIdSuffix = ".personal"
             buildConfigField("String", "BUILD_VERSION", "\"libre\"")
             buildConfigField("boolean", "CLOSED_STORE", "false")
             buildConfigField(

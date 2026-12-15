@@ -93,3 +93,9 @@ releases/*
 
 # Local scripts
 scripts/*
+
+# Personal fork: signing credentials
+keystore.properties
+*.keystore
+*.p12
+*.pfx
