@@ -257,12 +257,14 @@
             android:exported="false"
             android:excludeFromRecents="true"
             tools:targetApi="upside_down_cake" />
-        <!-- Personal fork: QR scanner for one-time codes, allowed to follow the phone's rotation -->
+        <!-- Personal fork: QR scanner for one-time codes, hidden from screenshots
+             and recents, allowed to follow the phone's rotation -->
         <activity
-            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:name="com.kunzisoft.keepass.activities.SecureCaptureActivity"
             android:screenOrientation="fullSensor"
-            android:exported="false"
-            tools:replace="screenOrientation" />
+            android:theme="@style/zxing_CaptureTheme"
+            android:windowSoftInputMode="stateAlwaysHidden"
+            android:exported="false" />
         <!-- Personal fork: Quick Settings tile that opens the vault -->
         <service
             android:name="com.kunzisoft.keepass.services.VaultTileService"

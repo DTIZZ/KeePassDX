@@ -38,6 +38,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.activityViewModels
 import com.google.android.material.textfield.TextInputLayout
 import com.kunzisoft.keepass.R
+import com.kunzisoft.keepass.activities.SecureCaptureActivity
 import com.kunzisoft.keepass.model.OtpModel
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
@@ -289,6 +290,7 @@ class SetOTPDialogFragment : DatabaseDialogFragment() {
                     .setPrompt(getString(R.string.otp_scan_prompt))
                     .setBeepEnabled(false)
                     .setOrientationLocked(false)
+                    .setCaptureActivity(SecureCaptureActivity::class.java)
             )
         }
         (dialog as AlertDialog).getButton(Dialog.BUTTON_POSITIVE).setOnClickListener {
