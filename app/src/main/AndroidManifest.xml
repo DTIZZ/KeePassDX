@@ -7,6 +7,9 @@
       android:normalScreens="true"
       android:largeScreens="true"
       android:anyDensity="true" />
+    <!-- Personal fork: only used by the opt-in breached-password check (Have I Been Pwned) -->
+    <uses-permission
+        android:name="android.permission.INTERNET" />
     <uses-permission
         android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission

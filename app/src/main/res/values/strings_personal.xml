@@ -16,6 +16,16 @@
     <string name="password_health_tap_hint">Tap an entry to open it.</string>
     <string name="password_health_weak">Weak</string>
     <string name="password_health_expired">Expired</string>
+    <string name="password_health_all_good_breach">No breached, weak, reused or expired passwords found.</string>
+    <string name="password_health_breach_button">Check for breaches</string>
+    <string name="password_health_breach_hint">Breach check: tap Check for breaches to look your passwords up in Have I Been Pwned. Only the first 5 characters of each password\'s SHA-1 hash are sent; the password never leaves this phone.</string>
+    <string name="password_health_breach_checking">Checking Have I Been Pwned…</string>
+    <string name="password_health_breach_summary">Found in data breaches: %1$d</string>
+    <string name="password_health_breach_error">Couldn\'t reach Have I Been Pwned. Check your internet connection and try again.</string>
+    <plurals name="password_health_breached">
+        <item quantity="one">Found in %s breach</item>
+        <item quantity="other">Found in breaches %s times</item>
+    </plurals>
     <plurals name="password_health_reused">
         <item quantity="one">Reused in %d other entry</item>
         <item quantity="other">Reused in %d other entries</item>
