@@ -57,6 +57,7 @@ import com.kunzisoft.keepass.R
 import com.kunzisoft.keepass.activities.dialogs.GroupDialogFragment
 import com.kunzisoft.keepass.activities.dialogs.GroupEditDialogFragment
 import com.kunzisoft.keepass.activities.dialogs.MainCredentialDialogFragment
+import com.kunzisoft.keepass.activities.dialogs.PasswordHealthDialogFragment
 import com.kunzisoft.keepass.activities.dialogs.SortDialogFragment
 import com.kunzisoft.keepass.activities.fragments.GroupFragment
 import com.kunzisoft.keepass.activities.fragments.SearchFragment
@@ -132,7 +133,8 @@ import kotlinx.coroutines.launch
 import java.util.EnumSet
 
 
-class GroupActivity : DatabaseLockActivity() {
+class GroupActivity : DatabaseLockActivity(),
+    PasswordHealthDialogFragment.Listener {
 
     // Views
     private var header: ViewGroup? = null
@@ -381,6 +383,11 @@ class GroupActivity : DatabaseLockActivity() {
                             // Create document directly without verification
                             createDatabaseBackupFile()
                         }
+                    }
+                    R.id.menu_password_health -> {
+                        drawerLayout?.closeDrawers()
+                        PasswordHealthDialogFragment()
+                            .show(supportFragmentManager, PasswordHealthDialogFragment.TAG)
                     }
                     R.id.menu_lock_all -> {
                         lockAndExit()
@@ -1054,6 +1061,17 @@ class GroupActivity : DatabaseLockActivity() {
         loadGroup()
     }
 
+    override fun onHealthReportEntrySelected(entryId: EntryId) {
+        mDatabase?.let { database ->
+            EntryActivity.launch(
+                activity = this@GroupActivity,
+                database = database,
+                entryId = entryId,
+                activityResultLauncher = mEntryActivityResultLauncher
+            )
+        }
+    }
+
     private fun prepareDatabaseNavMenu() {
         // hide or show nav menu
         databaseNavView?.apply {
@@ -1063,6 +1081,7 @@ class GroupActivity : DatabaseLockActivity() {
             menu.findItem(R.id.menu_merge_from)?.isVisible = mGroupViewModel.mergeFromDatabaseActionAllowed() && modeCondition
             menu.findItem(R.id.menu_save_copy_to)?.isVisible = mGroupViewModel.copyToDatabaseActionAllowed() && modeCondition
             menu.findItem(R.id.menu_about)?.isVisible = modeCondition
+            menu.findItem(R.id.menu_password_health)?.isVisible = modeCondition
             menu.findItem(R.id.menu_contribute)?.apply {
                 title = getString(if (BuildConfig.CLOSED_STORE) R.string.get_keepro else R.string.contribute)
                 isVisible = !context.isContributingUser() && modeCondition

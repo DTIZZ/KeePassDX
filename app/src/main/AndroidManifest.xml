@@ -257,6 +257,24 @@
             android:exported="false"
             android:excludeFromRecents="true"
             tools:targetApi="upside_down_cake" />
+        <!-- Personal fork: QR scanner for one-time codes, allowed to follow the phone's rotation -->
+        <activity
+            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+            android:screenOrientation="fullSensor"
+            android:exported="false"
+            tools:replace="screenOrientation" />
+        <!-- Personal fork: Quick Settings tile that opens the vault -->
+        <service
+            android:name="com.kunzisoft.keepass.services.VaultTileService"
+            android:icon="@drawable/ic_lock_white_24dp"
+            android:label="@string/quick_settings_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
+            android:exported="true"
+            tools:targetApi="n">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
         <service
             android:name="com.kunzisoft.keepass.services.DatabaseTaskNotificationService"
             android:foregroundServiceType="dataSync"

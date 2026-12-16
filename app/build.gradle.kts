@@ -50,8 +50,8 @@ android {
         applicationId = "com.kunzisoft.keepass"
         minSdk = 19
         targetSdk = 36
-        versionCode = 46200
-        versionName = "4.6.2"
+        versionCode = 46201
+        versionName = "4.6.2-personal.1"
         multiDexEnabled = true
 
         testApplicationId = "com.kunzisoft.keepass.tests"
@@ -211,6 +211,9 @@ dependencies {
     // Credentials
     implementation(libs.nbvcxz)
     implementation(libs.androidx.credentials)
+    // Personal fork: QR code scanning for one-time code setup
+    implementation(libs.zxing.embedded) { isTransitive = false }
+    implementation(libs.zxing.core)
     // Modules import
     implementation(project(":database"))
     implementation(project(":icon-pack"))

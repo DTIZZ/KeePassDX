@@ -29,6 +29,9 @@ credentials = "1.2.2"
 bouncycastle = "1.87"
 junit = "4.13.2"
 robolectric = "4.11.1"
+zxing-embedded = "4.3.0"
+# zxing core 3.3.x keeps minSdk 19 support (3.4+ needs API 24)
+zxing-core = "3.3.0"
 
 [libraries]
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib-jdk8", version.ref = "kotlin" }
@@ -63,6 +66,8 @@ androidx-test-runner = { group = "androidx.test", name = "runner", version.ref =
 androidx-test-core = { group = "androidx.test", name = "core", version.ref = "android-test" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+zxing-embedded = { group = "com.journeyapps", name = "zxing-android-embedded", version.ref = "zxing-embedded" }
+zxing-core = { group = "com.google.zxing", name = "core", version.ref = "zxing-core" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

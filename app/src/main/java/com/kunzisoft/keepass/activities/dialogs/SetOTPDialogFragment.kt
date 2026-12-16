@@ -33,12 +33,16 @@ import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.activityViewModels
 import com.google.android.material.textfield.TextInputLayout
 import com.kunzisoft.keepass.R
 import com.kunzisoft.keepass.model.OtpModel
+import com.journeyapps.barcodescanner.ScanContract
+import com.journeyapps.barcodescanner.ScanOptions
 import com.kunzisoft.keepass.otp.OtpElement
+import com.kunzisoft.keepass.otp.OtpEntryFields
 import com.kunzisoft.keepass.otp.OtpElement.Companion.MAX_HOTP_COUNTER
 import com.kunzisoft.keepass.otp.OtpElement.Companion.MAX_OTP_DIGITS
 import com.kunzisoft.keepass.otp.OtpElement.Companion.MAX_TOTP_PERIOD
@@ -60,6 +64,28 @@ class SetOTPDialogFragment : DatabaseDialogFragment() {
     private val entryEditViewModel: EntryEditViewModel by activityViewModels()
 
     private var mOtpElement: OtpElement = OtpElement()
+
+    // Personal fork: scan an otpauth:// QR code instead of typing the secret
+    private val scanQrCodeLauncher = registerForActivityResult(ScanContract()) { result ->
+        resetAppTimeout()
+        val contents = result.contents ?: return@registerForActivityResult
+        val scannedOtp = if (OtpEntryFields.isOTPUri(contents)) {
+            OtpEntryFields.parseOTPUri(contents)
+        } else null
+        if (scannedOtp != null) {
+            entryEditViewModel.createOtp(scannedOtp)
+            dismiss()
+        } else {
+            Toast.makeText(
+                requireContext(),
+                if (contents.startsWith("otpauth-migration://", ignoreCase = true))
+                    R.string.otp_scan_migration_unsupported
+                else
+                    R.string.otp_scan_invalid,
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
 
     private var otpTypeMessage: TextView? = null
     private var otpTypeSpinner: Spinner? = null
@@ -240,6 +266,8 @@ class SetOTPDialogFragment : DatabaseDialogFragment() {
                         .setNegativeButton(android.R.string.cancel) { _, _ ->
                             resetAppTimeout()
                         }
+                        // Click listener set in onResume so the dialog stays open
+                        .setNeutralButton(R.string.otp_scan_qr_code, null)
             }
 
             root?.findViewById<View>(R.id.otp_information)?.setOnClickListener {
@@ -253,6 +281,16 @@ class SetOTPDialogFragment : DatabaseDialogFragment() {
 
     override fun onResume() {
         super.onResume()
+        (dialog as AlertDialog).getButton(Dialog.BUTTON_NEUTRAL)?.setOnClickListener {
+            resetAppTimeout()
+            scanQrCodeLauncher.launch(
+                ScanOptions()
+                    .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
+                    .setPrompt(getString(R.string.otp_scan_prompt))
+                    .setBeepEnabled(false)
+                    .setOrientationLocked(false)
+            )
+        }
         (dialog as AlertDialog).getButton(Dialog.BUTTON_POSITIVE).setOnClickListener {
             if (mSecretWellFormed
                     && mCounterWellFormed

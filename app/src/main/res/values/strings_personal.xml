@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Personal fork (DTIZZ/KeePassDX) additions. English only. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- QR code scanning for one-time codes -->
+    <string name="otp_scan_qr_code">Scan QR code</string>
+    <string name="otp_scan_prompt">Point the camera at the site\'s two-factor QR code</string>
+    <string name="otp_scan_invalid">That QR code isn\'t a one-time code setup code (otpauth://).</string>
+    <string name="otp_scan_migration_unsupported">Google Authenticator export codes aren\'t supported. Scan the site\'s own QR code instead.</string>
+
+    <!-- Password health report -->
+    <string name="password_health_menu">Password health</string>
+    <string name="password_health_title">Password health</string>
+    <string name="password_health_checking">Checking passwords on this device…</string>
+    <string name="password_health_summary">%1$d entries checked\nWeak: %2$d · Reused: %3$d · Expired: %4$d</string>
+    <string name="password_health_all_good">No weak, reused or expired passwords found.</string>
+    <string name="password_health_tap_hint">Tap an entry to open it.</string>
+    <string name="password_health_weak">Weak</string>
+    <string name="password_health_expired">Expired</string>
+    <plurals name="password_health_reused">
+        <item quantity="one">Reused in %d other entry</item>
+        <item quantity="other">Reused in %d other entries</item>
+    </plurals>
+
+    <!-- Quick Settings tile -->
+    <string name="quick_settings_tile_label">Open vault</string>
+</resources>
